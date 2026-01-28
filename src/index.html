@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Foodhub - Food Delivery</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            background-attachment: fixed;
+        }
+
+        /* Carousel images */
+        .carousel-img {
+            height: 500px;
+            object-fit: cover;
+            filter: brightness(0.9);
+        }
+
+        .carousel-item {
+            position: relative;
+        }
+
+        .carousel-caption {
+            background: rgba(0,0,0,0.6);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Section headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-header h3 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #ff6b6b, #feca57);
+            border-radius: 2px;
+        }
+
+        /* Container styling */
+        .food-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        /* Product images */
+        .product-img {
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px 15px 0 0;
+            transition: transform 0.4s ease;
+        }
+
+        /* Card styling */
+        .card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: white;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .card:hover .product-img {
+            transform: scale(1.1);
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* Veg/Non-Veg badges */
+        .veg-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 25px;
+            height: 25px;
+            border: 2px solid #27ae60;
+            background: white;
+            border-radius: 3px;
+            z-index: 10;
+        }
+
+        .veg-badge::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: #27ae60;
+            border-radius: 50%;
+        }
+
+        .nonveg-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 25px;
+            height: 25px;
+            border: 2px solid #e74c3c;
+            background: white;
+            border-radius: 3px;
+            z-index: 10;
+        }
+
+        .nonveg-badge::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 10px solid #e74c3c;
+        }
+
+        /* Price styling */
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Button styling */
+        .btn-order {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 12px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-order:hover {
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        /* Rating stars */
+        .rating {
+            color: #ffd700;
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        /* Category badge */
+        .category-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        /* Footer styling */
+        .footer {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer a {
+            color: #ffd700;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: #ffa500;
+            transform: scale(1.1);
+            display: inline-block;
+        }
+
+        .footer-section {
+            padding: 20px;
+        }
+
+        .subscribe-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            margin-top: 10px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .subscribe-btn:hover {
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+            transform: scale(1.05);
+        }
+
+        .email-input {
+            padding: 10px 15px;
+            border-radius: 25px;
+            border: 2px solid #fff;
+            width: 280px;
+            outline: none;
+        }
+
+        /* Discount badge */
+        .discount-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #e74c3c;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            z-index: 10;
+            box-shadow: 0 3px 10px rgba(231, 76, 60, 0.4);
+        }
+
+        /* Navbar enhancement */
+        .navbar {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        /* Animation for page load */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .food-container {
+            animation: fadeInUp 0.8s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-danger navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center fw-bold" href="#">
+            <span style="font-size: 1.5rem;">🍔</span>
+            <span class="ms-2">FOODHUB</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Restaurants</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Offers</a></li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                        Cuisines
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Indian</a></li>
+                        <li><a class="dropdown-item" href="#">Chinese</a></li>
+                        <li><a class="dropdown-item" href="#">Italian</a></li>
+                        <li><a class="dropdown-item" href="#">Continental</a></li>
+                        <li><a class="dropdown-item" href="#">Fast Food</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="#">Track Order</a></li>
+            </ul>
+
+            <form class="d-flex">
+                <input class="form-control me-2" type="search" placeholder="Search for food or restaurants">
+                <button class="btn btn-outline-light" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<!-- CAROUSEL -->
+<div id="carouselExampleIndicators" class="carousel slide mt-2" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"></button>
+    </div>
+
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200" class="d-block w-100 carousel-img" alt="Delicious Food">
+            <div class="carousel-caption">
+                <h2>Delicious Food Delivered to Your Doorstep</h2>
+                <p>Order from the best restaurants in town</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200" class="d-block w-100 carousel-img" alt="Pizza">
+            <div class="carousel-caption">
+                <h2>Fresh & Hot Pizzas</h2>
+                <p>Get 50% off on your first order!</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200" class="d-block w-100 carousel-img" alt="Salad">
+            <div class="carousel-caption">
+                <h2>Healthy & Tasty Options</h2>
+                <p>Fresh ingredients, amazing flavors</p>
+            </div>
+        </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<!-- VEG SECTION -->
+<div class="container mt-5">
+    <div class="food-container">
+        <div class="section-header">
+            <h3>🥗 Vegetarian Delights</h3>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100">
+                    <div class="veg-badge"></div>
+                    <div class="discount-badge">20% OFF</div>
+                    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400"
+                         class="card-img-top product-img" alt="Paneer Butter Masala">
+                    <div class="card-body">
+                        <h5 class="card-title">Paneer Butter Masala</h5>
+                        <p class="card-text">
+                            <span class="rating">★★★★★</span> 4.8<br>
+                            <small class="text-muted">Rich & Creamy Curry</small><br>
+                            <span class="price">₹299</span>
+                            <span class="category-badge">30 mins</span>
+                        </p>
+                        <a href="#" class="btn btn-order w-100">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100">
+                    <div class="veg-badge"></div>
+                    <img src="https://images.unsplash.com/photo-1631452180539-96aca7d48617?w=400"
+                         class="card-img-top product-img" alt="Masala Dosa">
+                    <div class="card-body">
+                        <h5 class="card-title">Masala Dosa</h5>
+                        <p class="card-text">
+                            <span class="rating">★★★★★</span> 4.9<br>
+                            <small class="text-muted">Crispy & Delicious</small><br>
+                            <span class="price">₹149</span>
+                            <span class="category-badge">20 mins</span>
+                        </p>
+                        <a href="#" class="btn btn-order w-100">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100">
+                    <div class="veg-badge"></div>
+                    <div class="discount-badge">15% OFF</div>
+                    <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400"
+                         class="card-img-top product-img" alt="Veg Biryani">
+                    <div class="card-body">
+                        <h5 class="card-title">Veg Biryani</h5>
+                        <p class="card-text">
+                            <span class="rating">★★★★☆</span> 4.6<br>
+                            <small class="text-muted">Aromatic Basmati Rice</small><br>
+                            <span class="price">₹249</span>
+                            <span class="category-badge">35 mins</span>
+                        </p>
+                        <a href="#" class="btn btn-order w-100">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100">
+                    <div class="veg-badge"></div>
+                    <img src="https://images.unsplash.com/photo-1598023696416-0193a0bcd302?w=400"
+                         class="card-img-top product-img" alt="Veg Thali">
+                    <div class="card-body">
+                        <h5 class="card-title">Special Veg Thali</h5>
+                        <p class="card-text">
+                            <span class="rating">★★★★★</span> 4.7<br>
+                            <small class="text-muted">Complete Meal</small><br>
+                            <span class="price">₹199</span>
+                            <span class="category-badge">25 mins</span>
+                        </p>
+                        <a href="#" class="btn btn-order w-100">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- NON-VEG SECTION -->
+<div class="container mt-5">
+    <div class="food-container">
+        <div class="section-header">
+            <h3>🍗 Non-Vegetarian Specials</h3>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100">
+                    <div class="nonveg-badge"></div>
+                    <div class="discount-badge">25% OFF</div>
+                    <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=400"
+                         class="card-img-top product-img" alt="Chicken Biryani">
+                    <div class="card-body">
+                        <h5 class="card-title">Chicken Biryani</h5>
+                        <p class="card-text">
+                            <span class="rating">★★★★★</span> 4.9<br>
+                            <small class="text-muted">Hyderabadi Style</small><br>
+                            <span class="price">₹349</span>
+                            <span class="category-badge">40 mins</span>
+                        </p>
+                        <a href="#" class="btn btn-order w-100">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100">
+                    <div class="nonveg-badge"></div>
+                    <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400"
+                         class="card-img-top product-img" alt="Tandoori Chicken">
+                    <div class="card-body">
+                        <h5 class="card-title">Tandoori Chicken</h5>
+                        <p class="card-text">
+                            <span class="rating">★★★★★</span> 4.8<br>
+                            <small class="text-muted">Smoky & Juicy</small><br>
+                            <span class="price">₹399</span>
+                            <span class="category-badge">35 mins</span>
+                        </p>
+                        <a href="#" class="btn btn-order w-100">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100">
+                    <div class="nonveg-badge"></div>
+                    <div class="discount-badge">30% OFF</div>
+                    <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400"
+                         class="card-img-top product-img" alt="Butter Chicken">
+                    <div class="card-body">
+                        <h5 class="card-title">Butter Chicken</h5>
+                        <p class="card-text">
+                            <span class="rating">★★★★★</span> 4.7<br>
+                            <small class="text-muted">Creamy & Rich</small><br>
+                            <span class="price">₹329</span>
+                            <span class="category-badge">30 mins</span>
+                        </p>
+                        <a href="#" class="btn btn-order w-100">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100">
+                    <div class="nonveg-badge"></div>
+                    <img src="https://images.unsplash.com/photo-1633237308525-cd587cf71926?w=400"
+                         class="card-img-top product-img" alt="Fish Curry">
+                    <div class="card-body">
+                        <h5 class="card-title">Fish Curry</h5>
+                        <p class="card-text">
+                            <span class="rating">★★★★☆</span> 4.5<br>
+                            <small class="text-muted">Coastal Special</small><br>
+                            <span class="price">₹379</span>
+                            <span class="category-badge">35 mins</span>
+                        </p>
+                        <a href="#" class="btn btn-order w-100">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- DESSERTS SECTION -->
+<div class="container mt-5 mb-5">
+    <div class="food-container">
+        <div class="section-header">
+            <h3>🍰 Sweet Treats & Desserts</h3>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100">
+                    <div class="veg-badge"></div>
+                    <div class="discount-badge">10% OFF</div>
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400"
+                         class="card-img-top product-img" alt="Ice Cream">
+                    <div class="card-body">
+                        <h5 class="card-title">Premium Ice Cream</h5>
+                        <p class="card-text">
+                            <span class="rating">★★★★★</span> 4.9<br>
+                            <small class="text-muted">Multiple Flavors</small><br>
+                            <span class="price">₹179</span>
+                            <span class="category-badge">15 mins</span>
+                        </p>
+                        <a href="#" class="btn btn-order w-100">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100">
+                    <div class="veg-badge"></div>
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400"
+                         class="card-img-top product-img" alt="Cake">
+                    <div class="card-body">
+                        <h5 class="card-title">Chocolate Cake</h5>
+                        <p class="card-text">
+                            <span class="rating">★★★★★</span> 4.8<br>
+                            <small class="text-muted">Rich & Moist</small><br>
+                            <span class="price">₹449</span>
+                            <span class="category-badge">30 mins</span>
+                        </p>
+                        <a href="#" class="btn btn-order w-100">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100">
+                    <div class="veg-badge"></div>
+                    <div class="discount-badge">20% OFF</div>
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400"
+                         class="card-img-top product-img" alt="Cheesecake">
+                    <div class="card-body">
+                        <h5 class="card-title">Strawberry Cheesecake</h5>
+                        <p class="card-text">
+                            <span class="rating">★★★★★</span> 4.7<br>
+                            <small class="text-muted">Creamy Delight</small><br>
+                            <span class="price">₹399</span>
+                            <span class="category-badge">25 mins</span>
+                        </p>
+                        <a href="#" class="btn btn-order w-100">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100">
+                    <div class="veg-badge"></div>
+                    <img src="https://images.unsplash.com/photo-1607920591413-4ec007e70023?w=400"
+                         class="card-img-top product-img" alt="Brownies">
+                    <div class="card-body">
+                        <h5 class="card-title">Fudge Brownies</h5>
+                        <p class="card-text">
+                            <span class="rating">★★★★☆</span> 4.6<br>
+                            <small class="text-muted">Chocolate Heaven</small><br>
+                            <span class="price">₹199</span>
+                            <span class="category-badge">20 mins</span>
+                        </p>
+                        <a href="#" class="btn btn-order w-100">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 footer-section">
+                <h5>Contact Us</h5>
+                <p>📧 support@foodhub.com</p>
+                <p>📞 +91 1800-123-4567</p>
+                <p>📍 1st Floor, AMK Building <br>RT Nagar, Bengaluru 560066</p>
+            </div>
+
+            <div class="col-md-4 footer-section text-center">
+                <h5>Stay Updated</h5>
+                <p>Subscribe to our newsletter for exclusive offers!</p>
+                <input type="email" class="email-input" placeholder="Enter your email"><br>
+                <button class="subscribe-btn">Subscribe</button>
+            </div>
+
+            <div class="col-md-4 footer-section text-end">
+                <h5>Follow Us</h5>
+                <div class="mt-3">
+                    <a href="#">Instagram</a><br>
+                    <a href="#">Facebook</a><br>
+                    <a href="#">Twitter</a>
+                </div>
+                <div class="mt-4">
+                    <a href="#">Privacy Policy</a><br>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+        <hr style="border-color: rgba(255,255,255,0.2); margin: 30px 0;">
+        <div class="text-center">
+            <p>© 2026 Foodhub. All rights reserved.</p>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
